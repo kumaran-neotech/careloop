@@ -1,0 +1,10 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+load_dotenv(PROJECT_ROOT / ".env")
+
+SARVAM_API_KEY = os.getenv("SARVAM_API_KEY")
+SARVAM_MODEL = os.getenv("SARVAM_MODEL", "sarvam-105b-conversations")
