@@ -4,3 +4,5 @@ fastapi
 uvicorn[standard]
 pytest
 httpx
+python-multipart
+mutagen
