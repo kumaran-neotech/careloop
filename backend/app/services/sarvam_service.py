@@ -15,8 +15,11 @@ class SarvamService:
         return self.client
 
     def complete(self, message: str) -> str:
+        return self.complete_messages([{"role": "user", "content": message}])
+
+    def complete_messages(self, messages: list[dict]) -> str:
         response = self._get_client().chat.completions(
             model=SARVAM_MODEL,
-            messages=[{"role": "user", "content": message}],
+            messages=messages,
         )
         return response.choices[0].message.content or ""
